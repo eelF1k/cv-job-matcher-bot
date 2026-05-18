@@ -1,0 +1,94 @@
+# --- Secrets & local config ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials.json
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg
+*.egg-info/
+.eggs/
+dist/
+build/
+pip-wheel-metadata/
+*.manifest
+*.spec
+
+# --- Virtual environments ---
+.venv/
+venv/
+ENV/
+env/
+
+# --- Testing & coverage ---
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+*.cover
+.tox/
+.nox/
+
+# --- IDE & OS ---
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# --- Cursor / local tools ---
+.cursor/
+*.code-workspace
+
+# --- Logs & temp ---
+*.log
+logs/
+tmp/
+temp/
+*.tmp
+*.bak
+
+# --- Database & caches (local) ---
+*.db
+*.sqlite
+*.sqlite3
+dump.rdb
+celerybeat-schedule
+celerybeat.pid
+
+# --- Docker (local volumes / overrides) ---
+docker-compose.override.yml
+docker-compose.local.yml
+
+# --- Playwright (if installed later) ---
+playwright-report/
+test-results/
+.playwright/
+
+# --- Generated / user uploads (runtime) ---
+uploads/
+downloads/
+*.pdf
+!docs/**/*.pdf
+
+# --- WeasyPrint / local PDF tests ---
+output/
+generated/
+
+# --- Alembic local (optional) ---
+# keep migrations/ in repo — do NOT ignore db/migrations/

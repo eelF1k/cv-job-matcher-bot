@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: cvbot
+          POSTGRES_PASSWORD: cvbot
+          POSTGRES_DB: cvbot
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U cvbot -d cvbot"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -e ".[dev]"
+
+      - name: Ruff
+        run: ruff check bot api db core parsers services tasks tests
+
+      - name: Pytest
+        env:
+          DATABASE_URL: postgresql+asyncpg://cvbot:cvbot@localhost:5432/cvbot
+          REDIS_URL: redis://localhost:6379/0
+          BOT_TOKEN: "test-token"
+        run: pytest tests/ -q
